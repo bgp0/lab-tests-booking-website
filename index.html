@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LabScope Diagnostics — Book Lab Tests Online (Demo)</title>
+<meta name="description" content="A fictional medical laboratory booking website with a searchable test catalogue, cart, home-visit option and appointment booking. Built with HTML, CSS and vanilla JavaScript.">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<a class="skip-link" href="#tests">Skip to test catalogue</a>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="#top" aria-label="LabScope Diagnostics home">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 48 48" role="img" aria-hidden="true"><path d="M19 4h10v5l6 22a7 7 0 0 1-6.8 9H19.8A7 7 0 0 1 13 31L19 9V4Z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/><path d="M16.5 27h15l2.2 8a4.5 4.5 0 0 1-4.4 5.5H18.7A4.5 4.5 0 0 1 14.3 35l2.2-8Z" fill="currentColor" opacity=".28"/><circle cx="21" cy="33" r="2" fill="currentColor"/><circle cx="27" cy="36" r="1.5" fill="currentColor"/></svg>
+      </span>
+      <span class="brand-text">LabScope<small>Diagnostics</small></span>
+    </a>
+    <nav class="main-nav" aria-label="Primary">
+      <a href="#tests">Tests</a>
+      <a href="#packages">Packages</a>
+      <a href="#how">How it works</a>
+      <a href="#faq">FAQ</a>
+      <a href="#my-bookings">My bookings <span class="nav-count" id="bookingCount">0</span></a>
+    </nav>
+    <button class="cart-button" id="openCartBtn" type="button" aria-haspopup="dialog" aria-controls="cartDrawer">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l2.4 12.2A2 2 0 0 0 9.4 18h8.9a2 2 0 0 0 2-1.6L22 8H6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="10" cy="21" r="1.4" fill="currentColor"/><circle cx="18" cy="21" r="1.4" fill="currentColor"/></svg>
+      <span>Cart</span><span class="cart-count" id="cartCount">0</span>
+    </button>
+  </div>
+</header>
+
+<main id="top">
+  <!-- Hero -->
+  <section class="hero">
+    <div class="container hero-grid">
+      <div class="hero-copy">
+        <p class="eyebrow">Fictional demo laboratory · Cairo</p>
+        <h1>Book lab tests in minutes, without the waiting room.</h1>
+        <p class="hero-lede">Browse 18 common tests and health packages, see the price, turnaround time and preparation notes up front, then book a branch visit — or a home sample collection — in one short form.</p>
+        <form class="hero-search" id="heroSearchForm" role="search">
+          <label class="sr-only" for="heroSearch">Search tests</label>
+          <input id="heroSearch" type="search" placeholder="Try “vitamin D”, “HbA1c”, “thyroid”…" autocomplete="off">
+          <button type="submit">Search tests</button>
+        </form>
+        <ul class="hero-points">
+          <li><strong>Transparent prices</strong> in EGP, no surprises at checkout</li>
+          <li><strong>Home visit</strong> available for a flat EGP 150 fee</li>
+          <li><strong>Preparation notes</strong> on every test before you book</li>
+        </ul>
+      </div>
+      <div class="hero-visual" aria-hidden="true">
+        <div class="lab-card">
+          <div class="lab-card-head"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="lab-card-title">Sample journey</span></div>
+          <div class="tubes">
+            <div class="tube tube-a"><span></span></div>
+            <div class="tube tube-b"><span></span></div>
+            <div class="tube tube-c"><span></span></div>
+            <div class="tube tube-d"><span></span></div>
+          </div>
+          <div class="result-rows">
+            <div><span>Complete Blood Count</span><strong class="pill-ok">Ready · 6 hrs</strong></div>
+            <div><span>HbA1c (Diabetes)</span><strong class="pill-ok">Ready · 8 hrs</strong></div>
+            <div><span>Vitamin D 25-OH</span><strong class="pill-wait">In lab · 24 hrs</strong></div>
+          </div>
+          <p class="lab-card-note">Illustrative demo data only — not real results.</p>
+        </div>
+      </div>
+    </div>
+    <div class="container stats" aria-label="Demo highlights">
+      <div><strong>18</strong><span>tests &amp; packages</span></div>
+      <div><strong>6</strong><span>categories</span></div>
+      <div><strong>6–48 hrs</strong><span>typical turnaround</span></div>
+      <div><strong>EGP 150</strong><span>flat home-visit fee</span></div>
+    </div>
+  </section>
+
+  <!-- Catalogue -->
+  <section class="section" id="tests">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Test catalogue</p>
+          <h2>Find the test you need</h2>
+          <p>Every card shows price, turnaround, sample type and preparation, so you can decide before adding anything to your cart.</p>
+        </div>
+        <div class="catalogue-tools">
+          <div class="field">
+            <label for="searchInput">Search</label>
+            <input id="searchInput" type="search" placeholder="Search by name or keyword" autocomplete="off">
+          </div>
+          <div class="field">
+            <label for="sortSelect">Sort by</label>
+            <select id="sortSelect">
+              <option value="featured">Featured</option>
+              <option value="price-asc">Price: low to high</option>
+              <option value="price-desc">Price: high to low</option>
+              <option value="name">Name A–Z</option>
+              <option value="turnaround">Fastest results</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <div class="filter-row" id="categoryFilters" role="group" aria-label="Filter by category"></div>
+      <p class="results-meta" id="resultsMeta" aria-live="polite"></p>
+      <div class="test-grid" id="testGrid"></div>
+      <div class="empty-state" id="emptyState" hidden>
+        <h3>No tests match that search</h3>
+        <p>Try a shorter keyword, or clear the category filter.</p>
+        <button class="btn btn-secondary" id="clearFiltersBtn" type="button">Clear search &amp; filters</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Packages -->
+  <section class="section section-alt" id="packages">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Health packages</p>
+          <h2>Bundle the essentials, pay less</h2>
+          <p>Packages combine the most-booked tests into one visit and one price. They are added to the same cart as individual tests.</p>
+        </div>
+      </div>
+      <div class="package-grid" id="packageGrid"></div>
+    </div>
+  </section>
+
+  <!-- How it works -->
+  <section class="section" id="how">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">How it works</p>
+          <h2>From search to sample in four steps</h2>
+        </div>
+      </div>
+      <ol class="steps">
+        <li><span class="step-num">1</span><h3>Choose your tests</h3><p>Search or filter the catalogue and check each test’s preparation note — some need fasting.</p></li>
+        <li><span class="step-num">2</span><h3>Add to cart</h3><p>Review your selection and total. Turn on the home-visit option if you would rather not travel.</p></li>
+        <li><span class="step-num">3</span><h3>Book a slot</h3><p>Pick a date and time, choose a branch or home collection, and get a booking reference instantly.</p></li>
+        <li><span class="step-num">4</span><h3>Get your results</h3><p>In this demo your booking is saved in your browser under “My bookings”, where you can also cancel it.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- Booking -->
+  <section class="section section-alt" id="booking">
+    <div class="container booking-grid">
+      <div>
+        <p class="eyebrow">Appointment</p>
+        <h2>Book your visit</h2>
+        <p class="booking-intro">Your cart summary is shown beside the form. Submitting creates a demo booking reference and saves the booking in this browser only — nothing is sent anywhere.</p>
+        <div class="summary-card" aria-labelledby="summaryTitle">
+          <h3 id="summaryTitle">Order summary</h3>
+          <div id="summaryItems"><p class="muted">Your cart is empty. Add a test from the catalogue above.</p></div>
+          <dl class="totals">
+            <div><dt>Subtotal</dt><dd id="summarySubtotal">EGP 0</dd></div>
+            <div><dt>Home-visit fee</dt><dd id="summaryFee">EGP 0</dd></div>
+            <div class="grand"><dt>Total due at visit</dt><dd id="summaryTotal">EGP 0</dd></div>
+          </dl>
+          <label class="toggle-row" for="homeVisitToggle">
+            <input type="checkbox" id="homeVisitToggle">
+            <span>Home sample collection <small>+ EGP 150</small></span>
+          </label>
+        </div>
+      </div>
+
+      <form class="booking-form" id="bookingForm" novalidate>
+        <div class="form-grid">
+          <div class="field">
+            <label for="patientName">Full name *</label>
+            <input id="patientName" name="patientName" type="text" autocomplete="name" placeholder="e.g. Ahmed Samy">
+            <p class="field-error" id="err-patientName" hidden></p>
+          </div>
+          <div class="field">
+            <label for="patientPhone">Mobile number *</label>
+            <input id="patientPhone" name="patientPhone" type="tel" autocomplete="tel" inputmode="tel" placeholder="e.g. 0100 123 4567">
+            <p class="field-error" id="err-patientPhone" hidden></p>
+          </div>
+          <div class="field">
+            <label for="bookingDate">Preferred date *</label>
+            <input id="bookingDate" name="bookingDate" type="date">
+            <p class="field-error" id="err-bookingDate" hidden></p>
+          </div>
+          <div class="field">
+            <label for="timeSlot">Time slot *</label>
+            <select id="timeSlot" name="timeSlot">
+              <option value="">Choose a time…</option>
+              <option>08:00 – 10:00</option>
+              <option>10:00 – 12:00</option>
+              <option>12:00 – 14:00</option>
+              <option>14:00 – 16:00</option>
+              <option>16:00 – 18:00</option>
+              <option>18:00 – 20:00</option>
+            </select>
+            <p class="field-error" id="err-timeSlot" hidden></p>
+          </div>
+        </div>
+
+        <fieldset class="field">
+          <legend>Visit type *</legend>
+          <div class="radio-row">
+            <label><input type="radio" name="visitType" value="branch" checked> Visit a branch</label>
+            <label><input type="radio" name="visitType" value="home"> Home visit (+ EGP 150)</label>
+          </div>
+        </fieldset>
+
+        <div class="field" id="branchField">
+          <label for="branchSelect">Branch *</label>
+          <select id="branchSelect" name="branchSelect">
+            <option value="">Choose a branch…</option>
+            <option>Nasr City — Makram Ebeid St.</option>
+            <option>Maadi — Road 9</option>
+            <option>Heliopolis — El Merghany St.</option>
+            <option>6th of October — Central Axis</option>
+          </select>
+          <p class="field-error" id="err-branchSelect" hidden></p>
+        </div>
+
+        <div class="field" id="addressField" hidden>
+          <label for="homeAddress">Home address *</label>
+          <textarea id="homeAddress" name="homeAddress" rows="3" autocomplete="street-address" placeholder="Building, street, district, city — plus a landmark if helpful"></textarea>
+          <p class="field-error" id="err-homeAddress" hidden></p>
+        </div>
+
+        <div class="field">
+          <label for="bookingNotes">Notes <span class="muted">(optional)</span></label>
+          <textarea id="bookingNotes" name="bookingNotes" rows="2" placeholder="Anything the lab should know before your visit"></textarea>
+        </div>
+
+        <p class="form-error" id="formError" role="alert" hidden></p>
+        <button class="btn btn-primary btn-block" id="submitBookingBtn" type="submit">Confirm booking</button>
+        <p class="muted small">Demo only: no payment is taken and no real appointment is created.</p>
+      </form>
+    </div>
+
+    <div class="container">
+      <div class="confirmation" id="confirmation" hidden tabindex="-1" role="status">
+        <div class="confirmation-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <div>
+          <h3>Booking confirmed</h3>
+          <p id="confirmationText"></p>
+          <p class="muted" id="confirmationDetail"></p>
+          <a class="btn btn-secondary" href="#my-bookings">View my bookings</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- My bookings -->
+  <section class="section" id="my-bookings">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Saved in this browser</p>
+          <h2>My bookings</h2>
+          <p>Bookings you make in this demo are stored locally with <code>localStorage</code>. Cancel any of them below.</p>
+        </div>
+      </div>
+      <div id="bookingsList"></div>
+      <div class="empty-state" id="noBookings">
+        <h3>No bookings yet</h3>
+        <p>Add a test to your cart and complete the booking form — it will appear here.</p>
+        <a class="btn btn-secondary" href="#tests">Browse tests</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section section-alt" id="faq">
+    <div class="container faq-wrap">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Questions</p>
+          <h2>Frequently asked questions</h2>
+        </div>
+      </div>
+      <div class="faq-list" id="faqList">
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">Do I need to fast before my test?<span aria-hidden="true">+</span></button>
+          <div class="faq-a" hidden><p>It depends on the test. Each catalogue card states its preparation — for example, fasting glucose and lipid profile usually require 8–12 hours of fasting (water is fine), while a CBC or HbA1c generally does not. Always follow the instructions given by your own doctor or laboratory.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">How does the home visit work?<span aria-hidden="true">+</span></button>
+          <div class="faq-a" hidden><p>Turn on “Home sample collection” in your cart or choose “Home visit” in the booking form. A flat EGP 150 fee is added, and the form will ask for your address instead of a branch. In this demo no one actually visits — the booking is only saved in your browser.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">When will my results be ready?<span aria-hidden="true">+</span></button>
+          <div class="faq-a" hidden><p>Each test lists a typical turnaround time, from about 6 hours for routine blood work to 24–48 hours for vitamin and hormone tests. Packages take as long as their slowest test.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">Can I cancel or change a booking?<span aria-hidden="true">+</span></button>
+          <div class="faq-a" hidden><p>Yes — in this demo, open “My bookings” and press Cancel on the booking you no longer need. To change a date or time, cancel and book again with the new slot.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">Is LabScope a real laboratory?<span aria-hidden="true">+</span></button>
+          <div class="faq-a" hidden><p>No. LabScope Diagnostics is a fictional brand created for a front-end demo. Prices, branches and turnaround times are illustrative, no payment is taken, and nothing on this page is medical advice.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div>
+      <p class="footer-brand">LabScope Diagnostics</p>
+      <p>A fictional laboratory brand built to demonstrate a complete test-booking flow with plain HTML, CSS and JavaScript.</p>
+    </div>
+    <nav aria-label="Footer">
+      <h3>Explore</h3>
+      <a href="#tests">Test catalogue</a>
+      <a href="#packages">Health packages</a>
+      <a href="#booking">Book a visit</a>
+      <a href="#my-bookings">My bookings</a>
+    </nav>
+    <div>
+      <h3>Demo branches</h3>
+      <p>Nasr City · Maadi · Heliopolis · 6th of October<br>Open daily 08:00–20:00 (fictional)</p>
+    </div>
+  </div>
+  <div class="container disclaimer">
+    <strong>Demo disclaimer:</strong> LabScope Diagnostics is fictional. This website is a front-end demonstration only — it does not provide medical advice, diagnosis or treatment, takes no payments, and creates no real appointments. Test names, prices and preparation notes are illustrative; always consult a qualified healthcare professional and a licensed laboratory for real testing.
+  </div>
+</footer>
+
+<!-- Cart drawer -->
+<div class="drawer-backdrop" id="cartBackdrop" hidden></div>
+<aside class="cart-drawer" id="cartDrawer" role="dialog" aria-modal="true" aria-labelledby="cartTitle" hidden>
+  <div class="drawer-head">
+    <h2 id="cartTitle">Your cart</h2>
+    <button class="icon-btn" id="closeCartBtn" type="button" aria-label="Close cart">×</button>
+  </div>
+  <div class="drawer-body" id="cartItems"></div>
+  <div class="drawer-foot">
+    <label class="toggle-row" for="drawerHomeToggle">
+      <input type="checkbox" id="drawerHomeToggle">
+      <span>Home sample collection <small>+ EGP 150</small></span>
+    </label>
+    <dl class="totals">
+      <div><dt>Subtotal</dt><dd id="drawerSubtotal">EGP 0</dd></div>
+      <div><dt>Home-visit fee</dt><dd id="drawerFee">EGP 0</dd></div>
+      <div class="grand"><dt>Total</dt><dd id="drawerTotal">EGP 0</dd></div>
+    </dl>
+    <button class="btn btn-primary btn-block" id="checkoutBtn" type="button">Continue to booking</button>
+    <button class="btn btn-ghost btn-block" id="clearCartBtn" type="button">Clear cart</button>
+  </div>
+</aside>
+
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+<script src="js/main.js"></script>
+</body>
+</html>
